@@ -89,6 +89,14 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-SEC**: Specification MUST identify untrusted inputs, required validation, and
+  sanitization rules for any user-provided or externally-fetched content.
+- **FR-MNT**: Specification MUST define module/service responsibilities and boundaries to
+  prevent cross-layer coupling and duplicated business logic.
+- **FR-QLT**: Specification MUST define required verification evidence (build, static
+  analysis/lint, and tests) for changed behavior.
+- **FR-CTR**: Specification MUST document API/UI contract impacts, including any
+  compatibility requirements for changed request/response or interaction behavior.
 
 *Example of marking unclear requirements:*
 
@@ -113,6 +121,14 @@
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
 - **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
 - **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+
+## Quality & Security Constraints *(mandatory)*
+
+- **QC-001**: Security constraints MUST be explicit and testable for this feature.
+- **QC-002**: Maintainability constraints MUST define ownership boundaries and
+  acceptable complexity.
+- **QC-003**: Required quality gates (build/lint/tests) MUST be listed with pass
+  criteria.
 
 ## Assumptions
 

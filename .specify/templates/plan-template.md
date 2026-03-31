@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Security by Default: Untrusted input boundaries identified; validation and
+  sanitization approach documented; CORS/config/logging risk reviewed.
+- [ ] Maintainability Through Clarity: Clear backend/frontend separation,
+  single-responsibility module plan, and naming strategy documented.
+- [ ] Testable Code Quality Gates: Required automated checks listed (build,
+  lint/static analysis, tests) and mapped to changed behavior.
+- [ ] API and UI Contract Discipline: Contract changes identified with
+  compatibility/impact plan and verification strategy.
+- [ ] MVP Scope Control: Scope explicitly tied to current milestone
+  (MVP/Extended-MVP/post-MVP) with out-of-scope items deferred.
 
 ## Project Structure
 
