@@ -1,0 +1,29 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+packages/
+
+# Test and coverage artifacts
+TestResults/
+coverage/
+*.coverage
+*.trx
+
+# Build outputs
+dist/
+build/
+
+# Environment and logs
+.env
+.env.*
+*.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/

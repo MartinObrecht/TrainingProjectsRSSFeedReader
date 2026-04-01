@@ -1,0 +1,9 @@
+### Add subscription should return 201
+POST http://localhost:5163/api/subscriptions
+Content-Type: application/json
+
+{
+  "url": "https://example.com/feed.xml"
+}
+
+###

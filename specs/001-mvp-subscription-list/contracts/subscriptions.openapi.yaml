@@ -1,0 +1,120 @@
+openapi: 3.0.3
+info:
+  title: RSS Feed Reader MVP Subscription API
+  version: 1.0.0
+  description: Minimal API contract for adding and listing RSS/Atom subscriptions in MVP scope.
+servers:
+  - url: http://localhost:5163
+paths:
+  /api/subscriptions:
+    get:
+      summary: List current-session subscriptions
+      operationId: listSubscriptions
+      responses:
+        '200':
+          description: Subscriptions returned in insertion order
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListSubscriptionsResponse'
+              example:
+                subscriptions:
+                  - id: "sub_1"
+                    url: "https://one.example/feed"
+                    addedAtUtc: "2026-03-31T00:00:00Z"
+                    displayOrder: 0
+                  - id: "sub_2"
+                    url: "https://two.example/feed"
+                    addedAtUtc: "2026-03-31T00:00:01Z"
+                    displayOrder: 1
+    post:
+      summary: Add a subscription
+      operationId: addSubscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddSubscriptionRequest'
+      responses:
+        '201':
+          description: Subscription created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AddSubscriptionResponse'
+              example:
+                subscription:
+                  id: "sub_3"
+                  url: "https://example.com/feed.xml"
+                  addedAtUtc: "2026-03-31T00:00:02Z"
+                  displayOrder: 2
+        '400':
+          description: Invalid request (empty or whitespace-only url)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+              example:
+                title: "Validation failed"
+                status: 400
+                detail: "Url must be a non-empty string."
+                traceId: "00-00000000000000000000000000000000-0000000000000000-00"
+components:
+  schemas:
+    AddSubscriptionRequest:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          description: User-provided subscription URL text. Reachability/format not validated in MVP.
+          minLength: 1
+    SubscriptionEntry:
+      type: object
+      required:
+        - id
+        - url
+        - addedAtUtc
+        - displayOrder
+      properties:
+        id:
+          type: string
+        url:
+          type: string
+        addedAtUtc:
+          type: string
+          format: date-time
+        displayOrder:
+          type: integer
+          minimum: 0
+    AddSubscriptionResponse:
+      type: object
+      required:
+        - subscription
+      properties:
+        subscription:
+          $ref: '#/components/schemas/SubscriptionEntry'
+    ListSubscriptionsResponse:
+      type: object
+      required:
+        - subscriptions
+      properties:
+        subscriptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/SubscriptionEntry'
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        traceId:
+          type: string
