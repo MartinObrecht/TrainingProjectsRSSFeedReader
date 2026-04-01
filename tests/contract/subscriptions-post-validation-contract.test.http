@@ -1,0 +1,9 @@
+### Add subscription should return 400 for whitespace url
+POST http://localhost:5163/api/subscriptions
+Content-Type: application/json
+
+{
+  "url": "   "
+}
+
+###
